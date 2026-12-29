@@ -16,3 +16,8 @@ desktop.ini
 
 # Local logs
 *.log
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
