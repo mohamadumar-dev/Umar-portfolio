@@ -8076,3 +8076,136 @@ body.mobile-nav-open .site-header {
     height: 18px !important;
   }
 }
+
+/* ==========================================================================
+   V4: CODECRAFTERS.LK AGENCY THEME, WHITE LOGO CARD & 5-PROJECT GRID
+   ========================================================================== */
+
+/* Teal / Emerald Agency Theme */
+.sided-project-card.teal-theme {
+  border-color: rgba(34, 160, 107, 0.35) !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 32px rgba(34, 160, 107, 0.14) !important;
+}
+
+.sided-project-card.teal-theme:hover {
+  border-color: rgba(52, 211, 153, 0.65) !important;
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.78), 0 0 42px rgba(34, 160, 107, 0.25) !important;
+}
+
+.sided-status-pill.teal {
+  background: rgba(6, 36, 24, 0.92);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #34d399;
+}
+
+.live-dot-teal {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+  display: inline-block;
+}
+
+.sided-category.teal-cat {
+  color: #34d399;
+  background: rgba(34, 160, 107, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.sided-action-btn.teal-btn {
+  background: linear-gradient(135deg, #22a06b 0%, #158055 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(34, 160, 107, 0.38);
+}
+
+.sided-action-btn.teal-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 12px 28px rgba(34, 160, 107, 0.55);
+}
+
+.sided-icon-btn.teal-icon {
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #34d399;
+}
+
+.sided-icon-btn.teal-icon:hover {
+  background: rgba(34, 160, 107, 0.2);
+  color: #ffffff;
+}
+
+/* White Background Logo Card on Project Media */
+.codecrafters-logo-card {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: #ffffff;
+  padding: 8px 14px;
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+}
+
+.codecrafters-logo-card img {
+  height: 28px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Desktop: 5th project spans full width as a sleek horizontal Featured Agency Card */
+@media (min-width: 769px) {
+  .sided-project-card.featured-wide-card {
+    grid-column: 1 / -1 !important;
+  }
+
+  .sided-project-card.featured-wide-card .sided-card-inner {
+    flex-direction: row !important;
+    align-items: stretch !important;
+  }
+
+  .sided-project-card.featured-wide-card .sided-card-media {
+    flex: 0 0 48% !important;
+    height: auto !important;
+    min-height: 290px !important;
+  }
+
+  .sided-project-card.featured-wide-card .sided-card-content {
+    flex: 1 !important;
+    justify-content: center !important;
+    padding: 28px 32px !important;
+  }
+
+  .sided-project-card.featured-wide-card .sided-title {
+    font-size: 1.55rem !important;
+  }
+
+  .sided-project-card.featured-wide-card .codecrafters-logo-card {
+    right: 16px;
+    bottom: 16px;
+    padding: 10px 16px;
+    border-radius: 14px;
+  }
+
+  .sided-project-card.featured-wide-card .codecrafters-logo-card img {
+    height: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .codecrafters-logo-card {
+    right: 10px;
+    bottom: 10px;
+    padding: 6px 10px;
+    border-radius: 10px;
+  }
+
+  .codecrafters-logo-card img {
+    height: 22px;
+  }
+}

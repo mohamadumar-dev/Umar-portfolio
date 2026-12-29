@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeCrafters.lk — Full-Stack Digital Agency Platform | Mohamed Umar</title>
+  <meta name="description" content="Case study of CodeCrafters.lk — a full-stack digital agency website built with Next.js 16, TypeScript, Tailwind CSS, and Neon PostgreSQL offering web development, UI/UX systems, digital marketing, Cisco networking, and academic mentorship.">
+  <meta name="keywords" content="CodeCrafters.lk, Digital Agency Website Sri Lanka, Next.js 16 Agency Platform, Neon PostgreSQL, Mohamed Umar, Kandy Web Developer">
+  <link rel="canonical" href="https://umarportfolio-dev.vercel.app/codecrafters-case-study.html">
+  <link rel="icon" href="codecraft-u-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg-primary: #07080b;
+      --bg-card: #0f1218;
+      --accent: #22a06b;
+      --accent-bright: #34d399;
+      --accent-glow: rgba(34, 160, 107, 0.25);
+      --border: rgba(255, 255, 255, 0.09);
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-serif: 'Playfair Display', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .bg-aura {
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 520px;
+      background: radial-gradient(ellipse at center, rgba(34, 160, 107, 0.16) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 72%);
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Sticky Top Header */
+    .cs-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 8, 11, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cs-header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cs-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #d4d4d8;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.2s ease;
+    }
+
+    .cs-back:hover {
+      color: #fff;
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(34, 160, 107, 0.12);
+    }
+
+    .cs-brand {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .cs-brand span { color: #ff2a2a; }
+
+    .cs-live-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #22a06b 0%, #158055 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(34, 160, 107, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cs-live-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(34, 160, 107, 0.5);
+    }
+
+    /* Main Container */
+    .cs-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Hero Section */
+    .cs-hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+
+    .cs-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      background: rgba(34, 160, 107, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .cs-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+    }
+
+    .cs-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.4px;
+      margin-bottom: 16px;
+    }
+
+    .cs-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent-bright);
+    }
+
+    .cs-lead {
+      font-size: 16px;
+      color: #c4c4cc;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .cs-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cs-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .cs-btn-secondary:hover {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(34, 160, 107, 0.1);
+    }
+
+    /* Official White Logo Card */
+    .logo-white-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 26px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 40px rgba(34, 160, 107, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 240px;
+    }
+
+    .logo-white-card img {
+      width: 210px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .logo-white-caption {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #158055;
+      text-transform: uppercase;
+    }
+
+    /* Metrics Strip */
+    .cs-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .cs-meta-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+
+    .cs-meta-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .cs-meta-val {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Interactive Gallery */
+    .gallery-section {
+      background: rgba(15, 18, 24, 0.9);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      border-radius: 28px;
+      padding: 28px;
+      margin-bottom: 48px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+    }
+
+    .gallery-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .gallery-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gallery-tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: #c4c4cc;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .gallery-tab:hover {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #fff;
+    }
+
+    .gallery-tab.active {
+      background: linear-gradient(135deg, #22a06b 0%, #158055 100%);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(34, 160, 107, 0.35);
+    }
+
+    .browser-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .browser-chrome {
+      background: #141821;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .browser-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-r { background: #ff5f56; }
+    .dot-y { background: #ffbd2e; }
+    .dot-g { background: #27c93f; }
+
+    .browser-url {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #9ca3af;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 14px;
+      border-radius: 999px;
+      flex: 1;
+      max-width: 420px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .browser-img-wrap {
+      width: 100%;
+      background: #f8fafc;
+      position: relative;
+    }
+
+    .browser-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    .gallery-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .gallery-caption h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      margin-bottom: 4px;
+    }
+
+    .gallery-caption p {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+
+    .gallery-arrows {
+      display: flex;
+      gap: 10px;
+    }
+
+    .arrow-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(34, 160, 107, 0.1);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .arrow-btn:hover {
+      background: #22a06b;
+      transform: scale(1.06);
+    }
+
+    /* Feature Grid */
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(52, 211, 153, 0.38);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(34, 160, 107, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--accent-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Footer CTA */
+    .cs-footer-cta {
+      background: linear-gradient(135deg, rgba(21, 128, 85, 0.22) 0%, rgba(15, 18, 24, 0.96) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 28px;
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .cs-footer-cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 10px;
+    }
+
+    .cs-footer-cta p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .cs-footer-btns {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .cs-hero {
+        grid-template-columns: 1fr;
+      }
+      .logo-white-card {
+        width: 100%;
+      }
+      .cs-meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cs-header-inner { padding: 12px 16px; }
+      .cs-container { padding: 28px 16px 56px; }
+      .gallery-section { padding: 16px; border-radius: 20px; }
+      .cs-live-btn span { display: none; }
+      .browser-url { display: none; }
+      .cs-meta-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .logo-white-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-aura"></div>
+
+  <header class="cs-header">
+    <div class="cs-header-inner">
+      <a href="index.html#work" class="cs-back">
+        <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
+        Back to Portfolio
+      </a>
+      <a href="index.html" class="cs-brand">Umar<span>.</span></a>
+      <a href="https://codecrafters-lk.vercel.app" target="_blank" rel="noopener" class="cs-live-btn">
+        <span>Visit Live Site</span>
+        <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+      </a>
+    </div>
+  </header>
+
+  <main class="cs-container">
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div>
+        <div class="cs-badge">
+          <span class="cs-live-dot"></span>
+          LIVE DIGITAL AGENCY PLATFORM • 2026
+        </div>
+        <h1 class="cs-title">CodeCrafters.lk — <em>Full-Stack Digital Agency</em></h1>
+        <p class="cs-lead">
+          A modern multi-service digital agency website founded by 3 engineers in Kandy, Sri Lanka. Built with <strong>Next.js 16</strong>, <strong>TypeScript</strong>, <strong>Tailwind CSS</strong>, and <strong>Neon PostgreSQL</strong> — featuring authenticated client accounts, transparent LKR tier pricing, a 25% advance workflow, live order tracking, and direct Founder Admin Console sync.
+        </p>
+        <div class="cs-hero-actions">
+          <a href="https://codecrafters-lk.vercel.app" target="_blank" rel="noopener" class="cs-live-btn">
+            <span>Open Live Website</span>
+            <i data-lucide="external-link" style="width:15px;height:15px;"></i>
+          </a>
+          <a href="#screens" class="cs-btn-secondary">
+            <i data-lucide="layout-grid" style="width:15px;height:15px;"></i>
+            Inspect 5 Screens
+          </a>
+        </div>
+      </div>
+
+      <!-- White Background Logo Card -->
+      <div class="logo-white-card">
+        <img src="codecrafters-logo.png" alt="CodeCrafters Official Brand Logo">
+        <span class="logo-white-caption">Official Agency Brand</span>
+      </div>
+    </section>
+
+    <!-- Project Specs -->
+    <section class="cs-meta-grid">
+      <div class="cs-meta-card">
+        <div class="cs-meta-label">Platform Type</div>
+        <div class="cs-meta-val">Digital Agency Website</div>
+      </div>
+      <div class="cs-meta-card">
+        <div class="cs-meta-label">Core Stack</div>
+        <div class="cs-meta-val">Next.js 16 • TS • Postgres</div>
+      </div>
+      <div class="cs-meta-card">
+        <div class="cs-meta-label">Service Verticals</div>
+        <div class="cs-meta-val">5 Portfolios + Client Portal</div>
+      </div>
+      <div class="cs-meta-card">
+        <div class="cs-meta-label">Location &amp; Billing</div>
+        <div class="cs-meta-val">Kandy, SL • 100% LKR</div>
+      </div>
+    </section>
+
+    <!-- Interactive 5-Screen Browser Showcase -->
+    <section class="gallery-section" id="screens">
+      <div class="gallery-topbar">
+        <div class="gallery-tabs" id="galleryTabs">
+          <button class="gallery-tab active" onclick="showScreen(0)">01 • Hero &amp; Orb</button>
+          <button class="gallery-tab" onclick="showScreen(1)">02 • 5 Core Services</button>
+          <button class="gallery-tab" onclick="showScreen(2)">03 • Web Dev Architecture</button>
+          <button class="gallery-tab" onclick="showScreen(3)">04 • Contact &amp; Admin Sync</button>
+          <button class="gallery-tab" onclick="showScreen(4)">05 • Footer &amp; Bank Hub</button>
+        </div>
+      </div>
+
+      <div class="browser-frame">
+        <div class="browser-chrome">
+          <div class="browser-dots">
+            <span class="dot-r"></span>
+            <span class="dot-y"></span>
+            <span class="dot-g"></span>
+          </div>
+          <div class="browser-url" id="browserUrl">https://codecrafters-lk.vercel.app</div>
+          <span style="font-family:var(--font-mono);font-size:11px;color:#34d399;">SSL</span>
+        </div>
+        <div class="browser-img-wrap">
+          <img id="screenImg" src="codecrafters-01-hero.jpg" alt="CodeCrafters.lk Hero Section">
+        </div>
+      </div>
+
+      <div class="gallery-caption-bar">
+        <div class="gallery-caption">
+          <h3 id="screenTitle">01 / Hero Section — Technology, Creativity &amp; Business Growth</h3>
+          <p id="screenDesc">Clean light-mode agency hero with an interactive orbiting tech stack sphere, value pillar strip, floating social dock (Instagram, Facebook, TikTok, WhatsApp), and ticker marquee highlighting Cisco Labs, transparent LKR pricing, and live order tracking.</p>
+        </div>
+        <div class="gallery-arrows">
+          <button class="arrow-btn" onclick="stepScreen(-1)" aria-label="Previous Screen"><i data-lucide="chevron-left"></i></button>
+          <button class="arrow-btn" onclick="stepScreen(1)" aria-label="Next Screen"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agency Architecture & Capabilities -->
+    <section>
+      <h2 class="section-heading">Key Capabilities &amp; Technical Architecture</h2>
+      <p class="section-sub">Engineered to convert visitors into verified client orders with clear pricing, automated inquiry routing, and transparent milestone delivery.</p>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon"><i data-lucide="code-2"></i></div>
+          <h3>Five Core Service Portfolios</h3>
+          <p>Dedicated showcase pages for Assignment Writing &amp; Mentorship, Website Development &amp; Portals, UI/UX Design Systems, Cisco Networking Labs, and Digital Marketing &amp; Brand Growth — each with transparent LKR tiers.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><i data-lucide="database"></i></div>
+          <h3>Neon PostgreSQL Data Flow</h3>
+          <p>Backed by encrypted TLS 1.3 relational tables (<code>cc_orders</code>, <code>cc_customers</code>, <code>cc_reviews</code>) connecting Next.js 16 SSR client forms directly to live order tracking and admin audit trails.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+          <h3>Client Portal &amp; Order Tracking</h3>
+          <p>Registered customer accounts with sign-in, password reset, milestone order tracking, and authenticated review publishing — reducing manual back-and-forth with founders.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><i data-lucide="landmark"></i></div>
+          <h3>25% Advance LKR Billing Hub</h3>
+          <p>Built-in Sri Lankan bank transfer reference cards (Commercial Bank, Sampath Bank, HNB) alongside Visa, Mastercard, and Koko acceptance badges for instant trust and clarity.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><i data-lucide="message-square"></i></div>
+          <h3>Direct Admin &amp; WhatsApp Sync</h3>
+          <p>Every project inquiry synchronizes directly into the Founder Admin Console while simultaneously launching WhatsApp for rapid requirement discussions.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><i data-lucide="sparkles"></i></div>
+          <h3>High-Trust Light Design System</h3>
+          <p>Crafted with crisp emerald-green accents, clean card elevation, accessible contrast ratios, floating quick-chat social dock, and responsive layouts across desktop and mobile.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cs-footer-cta">
+      <h2>Explore CodeCrafters.lk Live</h2>
+      <p>Experience the full agency website, service portfolios, LKR pricing tiers, and direct inquiry workflow in production.</p>
+      <div class="cs-footer-btns">
+        <a href="https://codecrafters-lk.vercel.app" target="_blank" rel="noopener" class="cs-live-btn">
+          <span>Visit codecrafters-lk.vercel.app</span>
+          <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+        </a>
+        <a href="index.html#work" class="cs-btn-secondary">
+          <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
+          Back to All Projects
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const screens = [
+      {
+        img: 'codecrafters-01-hero.jpg',
+        url: 'https://codecrafters-lk.vercel.app',
+        title: '01 / Hero Section — Technology, Creativity & Business Growth',
+        desc: 'Clean light-mode agency hero with an interactive orbiting tech stack sphere, value pillar strip, floating social dock (Instagram, Facebook, TikTok, WhatsApp), and ticker marquee highlighting Cisco Labs, transparent LKR pricing, and live order tracking.'
+      },
+      {
+        img: 'codecrafters-02-services.jpg',
+        url: 'https://codecrafters-lk.vercel.app/services',
+        title: '02 / Five Core Technical & Digital Services',
+        desc: 'Structured service catalog featuring Assignment Guidance (from LKR 3,500), Website Development & Portals (from LKR 15,000), UI/UX Design Systems (from LKR 3,500), Cisco Networking, and Digital Marketing — each with a 25% advance start option.'
+      },
+      {
+        img: 'codecrafters-03-portfolio.jpg',
+        url: 'https://codecrafters-lk.vercel.app/services/web-development',
+        title: '03 / Web Development Portfolio & PostgreSQL Architecture',
+        desc: 'Interactive technical showcase demonstrating how Next.js 16 + TypeScript clients connect through encrypted API pools to Neon PostgreSQL tables (cc_orders, cc_customers, cc_reviews) for live order audits.'
+      },
+      {
+        img: 'codecrafters-04-contact.jpg',
+        url: 'https://codecrafters-lk.vercel.app/contact',
+        title: '04 / Direct Project Inquiry & Live Admin Sync',
+        desc: 'Streamlined inquiry form synced live into the Founder Admin Console with instant WhatsApp escalation, operating hours, LKR billing reference, and quote preparation checklist.'
+      },
+      {
+        img: 'codecrafters-05-footer.jpg',
+        url: 'https://codecrafters-lk.vercel.app/#footer',
+        title: '05 / Footer Navigation, Legal Policies & Payment Hub',
+        desc: 'Comprehensive footer with service portfolio links, client portal & policy links, verified Sri Lankan bank transfer cards (Commercial Bank, Sampath Bank, HNB), and accepted payment badges including Koko.'
+      }
+    ];
+
+    let currentIdx = 0;
+
+    function showScreen(idx) {
+      currentIdx = (idx + screens.length) % screens.length;
+      const s = screens[currentIdx];
+      const img = document.getElementById('screenImg');
+      img.style.opacity = '0.35';
+      setTimeout(() => {
+        img.src = s.img;
+        img.alt = s.title;
+        img.style.opacity = '1';
+      }, 120);
+      document.getElementById('browserUrl').textContent = s.url;
+      document.getElementById('screenTitle').textContent = s.title;
+      document.getElementById('screenDesc').textContent = s.desc;
+      document.querySelectorAll('.gallery-tab').forEach((tab, i) => {
+        tab.classList.toggle('active', i === currentIdx);
+      });
+    }
+
+    function stepScreen(delta) {
+      showScreen(currentIdx + delta);
+    }
+
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
