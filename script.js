@@ -1021,6 +1021,7 @@ function openMobileNav() {
   if (drawer && backdrop) {
     drawer.classList.add('is-open');
     backdrop.classList.add('is-open');
+    document.body.classList.add('mobile-nav-open');
     document.body.style.overflow = 'hidden';
   }
 }
@@ -1031,6 +1032,7 @@ function closeMobileNav() {
   if (drawer && backdrop) {
     drawer.classList.remove('is-open');
     backdrop.classList.remove('is-open');
+    document.body.classList.remove('mobile-nav-open');
     document.body.style.overflow = '';
   }
 }
