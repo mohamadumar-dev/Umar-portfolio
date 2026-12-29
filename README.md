@@ -34,5 +34,5 @@ This repository contains the source code, design systems, interactive prototypes
 ## Contact & Connect
 - **WhatsApp**: [+94 76 463 3023](https://wa.me/94764633023)
 - **LinkedIn**: [Mohamed Umar](https://www.linkedin.com/in/mohamad-umar-suiiii7/)
-- **GitHub**: [@umarpsycho3-source](https://github.com/umarpsycho3-source)
+- **GitHub**: [@umarpsycho3-source](https://github.com/mohamadumar-dev)
 - **Instagram**: [@itzz_umxr7](https://www.instagram.com/itzz_umxr7/)
