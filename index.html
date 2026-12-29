@@ -365,10 +365,6 @@
               <i data-lucide="download"></i>
               <span>Download CV</span>
             </a>
-            <a href="https://wa.me/94764633023" target="_blank" rel="noopener" class="btn-hero-outline" title="Chat on WhatsApp">
-              <i data-lucide="message-circle" class="text-green-400"></i>
-              <span>WhatsApp</span>
-            </a>
           </div>
         </div>
 
@@ -597,7 +593,7 @@
                 <div class="heading-particles-container" id="particlesProjects"></div>
                 <h2 class="section-title interactive-fx-heading" id="headingProjects">Featured Projects</h2>
               </div>
-              <p class="work-sub-lead">Bespoke luxury e-commerce platform engineered from concept to launch, delivered and sold to client.</p>
+              <p class="work-sub-lead">A curated showcase of full-stack platforms, retail ERP systems, and UI/UX case studies engineered from concept to launch.</p>
             </div>
             <div class="featured-indicator-pill">
               <span class="live-pulse"></span>
@@ -606,13 +602,8 @@
           </div>
         </div>
 
-        <!-- Sided-Wise 3D Perspective Showcase (Cover Flow Card Architecture) -->
+        <!-- Sided-Wise 3D Perspective Showcase (2x2 Grid on Desktop, Card Carousel on Mobile) -->
         <div class="sided-wise-carousel-wrapper" id="projectCarouselWrap">
-          <!-- Floating Left & Right Carousel Controls -->
-          <button class="carousel-nav-btn carousel-btn-prev" onclick="stepProjectCarousel(-1)" aria-label="Previous Project" title="Previous Project">
-            <i data-lucide="chevron-left"></i>
-          </button>
-
           <div class="sided-wise-stage" id="sidedWiseStage">
             
             <!-- PROJECT 01: Scentory.lk Luxury Fragrance Platform -->
@@ -800,18 +791,22 @@
             </article>
 
           </div>
-
-          <button class="carousel-nav-btn carousel-btn-next" onclick="stepProjectCarousel(1)" aria-label="Next Project" title="Next Project">
-            <i data-lucide="chevron-right"></i>
-          </button>
         </div>
 
-        <!-- Carousel Dot Navigation & Counters -->
+        <!-- Mobile Carousel Controls (Prev Arrow + Dots + Next Arrow — Never Overlaps Title) -->
         <div class="sided-dots-wrapper">
-          <button class="sided-dot" onclick="setProjectCard(0)" aria-label="Project 1: Scentory (Sold)"></button>
-          <button class="sided-dot active" onclick="setProjectCard(1)" aria-label="Project 2: POS System (Cover: Dashboard)"></button>
-          <button class="sided-dot" onclick="setProjectCard(2)" aria-label="Project 3: Spacer Cloud"></button>
-          <button class="sided-dot" onclick="setProjectCard(3)" aria-label="Project 4: Eco Tourism"></button>
+          <button class="carousel-nav-btn carousel-btn-inline" onclick="stepProjectCarousel(-1)" aria-label="Previous Project" title="Previous Project">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <div class="sided-dots-inner">
+            <button class="sided-dot" onclick="setProjectCard(0)" aria-label="Project 1: Scentory (Sold)"></button>
+            <button class="sided-dot active" onclick="setProjectCard(1)" aria-label="Project 2: POS System (Cover: Dashboard)"></button>
+            <button class="sided-dot" onclick="setProjectCard(2)" aria-label="Project 3: Spacer Cloud"></button>
+            <button class="sided-dot" onclick="setProjectCard(3)" aria-label="Project 4: Eco Tourism"></button>
+          </div>
+          <button class="carousel-nav-btn carousel-btn-inline" onclick="stepProjectCarousel(1)" aria-label="Next Project" title="Next Project">
+            <i data-lucide="chevron-right"></i>
+          </button>
         </div>
       </div>
     </section>

@@ -7884,3 +7884,195 @@ body.mobile-nav-open .site-header {
     line-height: 1.4;
   }
 }
+
+/* ==========================================================================
+   V3: DESKTOP 2x2 PROJECT GRID + CLEAN MOBILE CARD CAROUSEL
+   ========================================================================== */
+
+/* Desktop & Tablet (> 768px): Show ALL 4 projects clearly in a 2x2 grid */
+@media (min-width: 769px) {
+  .sided-wise-carousel-wrapper {
+    padding: 0 !important;
+    margin-top: 24px !important;
+    overflow: visible !important;
+  }
+
+  .sided-wise-stage {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 26px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    perspective: none !important;
+    transform: none !important;
+    overflow: visible !important;
+    align-items: stretch !important;
+  }
+
+  .sided-project-card,
+  .sided-project-card.is-center,
+  .sided-project-card.is-left,
+  .sided-project-card.is-right,
+  .sided-project-card.is-hidden,
+  .sided-project-card:not(.is-center):not(.is-left):not(.is-right) {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    filter: none !important;
+    z-index: 1 !important;
+    cursor: default !important;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease !important;
+  }
+
+  .sided-project-card:hover {
+    transform: translateY(-6px) !important;
+    z-index: 2 !important;
+  }
+
+  .sided-card-inner {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .sided-card-media {
+    height: 235px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .sided-card-content {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 22px 24px 24px !important;
+  }
+
+  .sided-desc {
+    flex: 1 !important;
+  }
+
+  .sided-card-actions {
+    margin-top: auto !important;
+  }
+
+  /* Hide carousel arrows & dots on desktop since all 4 projects are visible */
+  .sided-dots-wrapper,
+  .carousel-nav-btn {
+    display: none !important;
+  }
+}
+
+/* Mobile (<= 768px): Single clean card carousel with arrows BELOW the card */
+@media (max-width: 768px) {
+  .sided-wise-carousel-wrapper {
+    padding: 0 !important;
+    margin-top: 16px !important;
+  }
+
+  .sided-wise-stage {
+    height: auto !important;
+    min-height: 500px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    position: relative !important;
+    overflow: hidden !important;
+    padding: 6px 0 10px !important;
+  }
+
+  .sided-project-card.is-center {
+    position: relative !important;
+    width: min(340px, 100%) !important;
+    height: auto !important;
+    min-height: 485px !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    margin: 0 auto !important;
+  }
+
+  /* Cleanly hide inactive cards on mobile so text/borders never bleed out */
+  .sided-project-card.is-left,
+  .sided-project-card.is-right,
+  .sided-project-card.is-hidden,
+  .sided-project-card:not(.is-center) {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .sided-card-media {
+    height: 190px !important;
+  }
+
+  .sided-card-content {
+    padding: 18px 18px 20px !important;
+  }
+
+  .sided-title {
+    font-size: 1.18rem !important;
+    line-height: 1.28 !important;
+    padding: 0 !important;
+  }
+
+  .sided-dots-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 18px !important;
+    margin-top: 14px !important;
+    width: 100% !important;
+  }
+
+  .sided-dots-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+  }
+
+  .carousel-btn-inline {
+    position: static !important;
+    transform: none !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    border-radius: 50% !important;
+    background: rgba(18, 19, 28, 0.95) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55) !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+  }
+
+  .carousel-btn-inline:hover,
+  .carousel-btn-inline:active {
+    background: rgba(255, 42, 42, 0.2) !important;
+    border-color: rgba(255, 42, 42, 0.55) !important;
+    transform: scale(1.06) !important;
+  }
+
+  .carousel-btn-inline i,
+  .carousel-btn-inline svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
