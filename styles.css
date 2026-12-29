@@ -7628,7 +7628,7 @@ body.mobile-nav-open .site-header {
   width: 100%;
   max-width: 960px;
   margin: 0 auto 28px;
-  padding: 56px 40px 36px;
+  padding: 46px 40px 34px;
   border-radius: 32px;
   background: linear-gradient(180deg, rgba(22, 16, 18, 0.92) 0%, rgba(10, 10, 14, 0.96) 100%);
   border: 1px solid rgba(255, 255, 255, 0.09);
@@ -7641,7 +7641,7 @@ body.mobile-nav-open .site-header {
 }
 
 .contact-card-glow {
-  position: absolute;
+  position: absolute !important;
   top: -120px;
   left: 50%;
   transform: translateX(-50%);
@@ -7651,10 +7651,10 @@ body.mobile-nav-open .site-header {
   background: radial-gradient(circle, rgba(255, 42, 42, 0.28) 0%, rgba(180, 0, 0, 0.08) 55%, transparent 75%);
   filter: blur(55px);
   pointer-events: none;
-  z-index: 0;
+  z-index: 0 !important;
 }
 
-.contact-cta-card > * {
+.contact-cta-card > :not(.contact-card-glow) {
   position: relative;
   z-index: 1;
 }
